@@ -8,8 +8,15 @@ public partial class Program
     {
         var builder = WebApplication.CreateBuilder(args);
 
-        builder.AddOllamaApiClient("chat").AddChatClient().UseFunctionInvocation();
-        builder.AddOllamaApiClient("embeddings").AddEmbeddingGenerator();
+        builder.AddOllamaApiClient("chat")
+            .AddChatClient()
+            .UseFunctionInvocation()
+            .UseOpenTelemetry(configure: c => c.EnableSensitiveData = builder.Environment.IsDevelopment());
+
+        builder.AddOllamaApiClient("embeddings")
+            .AddEmbeddingGenerator()
+            .UseOpenTelemetry(configure: c => c.EnableSensitiveData = builder.Environment.IsDevelopment());
+
         builder.AddServiceDefaults();
         string connstring = builder.Configuration.GetConnectionString("vector-store") ?? throw new ArgumentNullException("Connection string 'vector-store' not found in configuration.");
         builder.Services.AddSqliteCollection<string, IcmChunk>("data-icm-chunks", connstring);
