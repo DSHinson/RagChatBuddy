@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ICM.IngestionService/ICMChatBuddy.ServiceWorker.csproj" />
+  <Project Path="IcmChatBuddy.Api/IcmChatBuddy.Api.csproj" />
+  <Project Path="IcmChatBuddy.AppHost/IcmChatBuddy.AppHost.csproj" />
+  <Project Path="IcmChatBuddy.ServiceDefaults/IcmChatBuddy.ServiceDefaults.csproj" />
+</Solution>
